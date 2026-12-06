@@ -159,7 +159,7 @@ export const FEATURES: Feature[] = [
   {
     icon: Headset,
     title: 'Kundenportal',
-    does: 'Kunden sehen Angebote, Rechnungen und Bautagebuch selbst.',
+    does: 'Kunden sehen Angebote, Rechnungen und Dokumente selbst.',
     helps: 'Weniger „Wo steht mein Auftrag?“-Anrufe.',
     saves: 'Bürozeit bleibt für echte Arbeit.',
     points: ['Portal-Login', 'Angebotslinks', 'Dokumente'],
@@ -179,8 +179,8 @@ export const FEATURES: Feature[] = [
     title: 'Assistent & Wiki',
     does: 'Lokaler Assistent (Ollama) mit Tool-Calling — Wiki und Intranet als Wissensbasis.',
     helps: 'Fragen und Zusammenfassungen, Daten bleiben im Betrieb.',
-    saves: 'Keine Quotas, keine Pay-per-Prompt-Überraschung.',
-    points: ['Lokal / DSGVO', 'Wiki-Index', 'Bestätigung vor Schreiben'],
+    saves: 'Optional lokal (Ollama) — ohne Cloud-Zwang.',
+    points: ['Lokal / Ollama optional', 'Wiki-Index', 'Bestätigung vor Schreiben'],
     group: 'wissen',
   },
   {
@@ -265,7 +265,7 @@ export const FEATURES: Feature[] = [
     does: 'Qualifizierte elektronische Signatur (QES) für Verträge und Protokolle.',
     helps: 'Wartungsverträge und Aufträge unterschreiben Kunden digital.',
     saves: 'Kein Scan-Ping-Pong, schnellere Vertragswege.',
-    points: ['QES via Skribble/Yousign', 'Signatur-Links', 'Nachweis am Projekt'],
+    points: ['QES (eSign)', 'Signatur-Links', 'Nachweis am Projekt'],
     group: 'finanzen',
   },
   {
@@ -302,8 +302,8 @@ export const BUSINESS_BENEFITS = [
     text: 'Lohn, Material und Ergebnis pro Projekt — bevor die Baustelle ins Minus läuft.',
   },
   {
-    title: 'KI ohne Token-Falle',
-    text: 'Eigene lokale KI: planbare Kosten, keine Cloud-Quota-Rechnung.',
+    title: 'Lokale KI optional',
+    text: 'Assistent & Wiki mit optionaler lokaler KI (Ollama) — Daten bleiben im Betrieb.',
   },
   {
     title: 'Modular statt Zwang',
@@ -355,7 +355,7 @@ export const TRUST_POINTS = [
   'Modular zuschaltbar',
   'Hosting in Deutschland',
   'Lexware optional',
-  'Lokale KI ohne Token-Rechnung',
+  'Lokale KI optional (Ollama)',
   'Tresor & Chrome Autofill',
 ] as const;
 
