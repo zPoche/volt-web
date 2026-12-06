@@ -1,28 +1,33 @@
 # volt-web
 
-Öffentliche Produkt-Website für **Volt** — Designsprache am echten ERP ausgerichtet.
+Öffentliche Produkt-Website für **Volt** — Designsprache am ERP angelehnt, aktuell **Field Terminal** (warmes Graphit, knappes Teal).
 
 ## Design
 
-Markenfarbe und Wordmark bleiben am ERP ausgerichtet. Die Marketing-Site darf
-expressiver sein (Glass, Display-Typo, Atmosphere) — ohne die Teal-Marke zu
-verlassen.
+Markenfarbe bleibt am ERP ausgerichtet (Primary Teal). Die Marketing-Site nutzt Space Grotesk + IBM Plex Mono und harte Flächen — bewusst **kein** Glass-/Bloom-Look.
 
 | Token | Wert |
 | --- | --- |
-| Font | Plus Jakarta Sans |
-| Primary | `#2dd4bf` (wie ERP Dark) |
-| Background | `#080c14` (Marketing-Ink, tiefer als ERP `.dark`) |
-| Card / Glass | `#121b2a` + `.volt-glass` |
-| Logo | Lucide `Zap` + „Volt“ (wie `VoltLogo` in der App) |
+| Font | Space Grotesk (Sans) · IBM Plex Mono |
+| Primary | `#2dd4bf` (`45 212 191`) |
+| Background | Graphit `#121413` (`18 20 19`) |
+| Card / Panel | `#1c201e` · Klassen `.volt-panel` / `.volt-panel-inset` |
+| Accent | Brass `--brass` · Linien `.volt-ruled` / `.volt-live-line` |
+| Logo | Lucide `Zap` + „Volt“ |
 | Typo | `.text-display` / `.text-section` + `.text-highlight` / `.eyebrow` |
-| Radius / Look | `rounded-xl` / `rounded-2xl`, Glass + Soft-Bloom |
-| Product mock | `ProductVisual` dark (Hero) + light (Demo-Band / Alltag) |
+| Radius | `0.5rem` (`rounded-xl`) |
+| Product mock | `ProductVisual` (Hero und Demo-Band, dark) |
+
+Source of truth: [`src/index.css`](src/index.css).
 
 ## Stack
 
 - React 19, Vite, TypeScript, Tailwind 4, Lucide, Motion
 - `pnpm`
+
+## Seiten / Sektionen
+
+In [`src/components/Sections.tsx`](src/components/Sections.tsx): `#produkt`, `#ergebnis`, `#module`, `#mehr`, `#ablauf`, `#betrieb`, `#demo-band`, `#kontakt`, `#impressum`. Statische Datenschutz-Seite unter `public/datenschutz/`.
 
 ## Entwicklung
 
@@ -32,14 +37,20 @@ pnpm dev
 ```
 
 ```sh
+pnpm lint
 pnpm build
 pnpm preview
+# Alias: pnpm start → preview
+pnpm pack:dist
+pnpm plesk:deploy
 ```
 
 ## Deploy auf Plesk
 
 **Wichtig:** Nicht das Git-Repo hochladen. Browser können `.tsx` nicht ausführen.
-Nur den **Build** (`dist/`) gehört nach `httpdocs`.
+Nur der **Build** (`dist/`) gehört nach `httpdocs`.
+
+Hosting: Netcup / Plesk. Cloudflare ist für volt-erp.de DNS-only (kein Site-Deploy über Cloudflare).
 
 ### Schnell (empfohlen)
 
@@ -52,8 +63,7 @@ pnpm pack:dist
 Erzeugt `volt-web-dist.zip`. In Plesk nach `httpdocs` hochladen und **entpacken**.
 Alte Dateien vorher leeren (`src/`, `package.json`, `node_modules/` weg).
 
-Nach jedem Push auf `main` baut GitHub Actions ebenfalls `volt-web-dist.zip`
-(Artifact + Release „Deploy package“).
+Nach jedem Push auf `main` baut GitHub Actions ebenfalls `volt-web-dist.zip` als Artifact.
 
 **Option B — Plesk Git, nur pullen (empfohlen):**
 
