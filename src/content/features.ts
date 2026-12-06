@@ -28,7 +28,6 @@ import {
   ShieldCheck,
   Smartphone,
   Sun,
-  TabletSmartphone,
   Users,
   Workflow,
   Wrench,
@@ -412,11 +411,6 @@ export const EXTRAS: ExtraModule[] = [
     icon: MessageCircle,
     title: 'WhatsApp Business',
     text: 'Kundenkommunikation direkt aus dem Vorgang heraus.',
-  },
-  {
-    icon: TabletSmartphone,
-    title: 'Volt App (Android & iOS)',
-    text: 'Feld-App mit Offline-Sync, QR-Pairing und schaltbaren Feldmodulen.',
   },
   {
     icon: Monitor,
