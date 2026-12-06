@@ -1,6 +1,13 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { BUSINESS_BENEFITS, EXTRAS, OUTCOMES, TRUST_POINTS, WORKFLOW } from '../content/features';
+import {
+  BUSINESS_BENEFITS,
+  EXTRAS,
+  OUTCOMES,
+  PLATFORM_SUITE,
+  TRUST_POINTS,
+  WORKFLOW,
+} from '../content/features';
 import { IMPRESSUM } from '../content/impressum';
 import { fadeUp, springSoft, springSnappy, staggerContainer } from '../lib/motion';
 import { FeatureTiles } from './FeatureTiles';
@@ -155,7 +162,7 @@ export function OutcomeSection() {
               />
               {[
                 { when: '07:45', what: 'Plantafel steht — Team und NU sind disponiert.', accent: false },
-                { when: '10:20', what: 'MonteurHub meldet Stempel, Fotos und Checkliste.', accent: false },
+                { when: '10:20', what: 'Volt App meldet Stempel, Fotos und Checkliste.', accent: false },
                 { when: '15:40', what: 'Nachtrag landet in der Akte — Büro sieht denselben Stand.', accent: false },
                 {
                   when: '17:10',
@@ -192,6 +199,61 @@ export function OutcomeSection() {
             </ol>
           </motion.div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function SuiteSection() {
+  return (
+    <section
+      id="suite"
+      className="volt-section-reveal relative overflow-hidden border-b border-border bg-card"
+      aria-labelledby="suite-heading"
+    >
+      <div className="relative mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewport}
+          className="max-w-2xl"
+        >
+          <motion.div variants={fadeUp}>
+            <SectionEyebrow>Suite</SectionEyebrow>
+          </motion.div>
+          <motion.h2 id="suite-heading" className="text-section mt-4" variants={fadeUp}>
+            Vier Produkte. <span className="text-highlight">Ein Volt.</span>
+          </motion.h2>
+          <motion.p className="mt-4 text-base text-muted-foreground" variants={fadeUp}>
+            ERP, App, Tresor und Management — dieselbe Marke, dieselbe Instanz-Welt, ohne Insel-Tools.
+          </motion.p>
+        </motion.div>
+        <motion.ul
+          className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewport}
+        >
+          {PLATFORM_SUITE.map((item, index) => (
+            <motion.li
+              key={item.title}
+              variants={fadeUp}
+              transition={springSnappy}
+              className="space-y-2 bg-background p-5 sm:p-6"
+            >
+              <span
+                aria-hidden="true"
+                className="mb-2 inline-block font-mono text-[11px] font-semibold tabular-nums text-brass"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="text-sm font-semibold tracking-tight text-foreground">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+            </motion.li>
+          ))}
+        </motion.ul>
       </div>
     </section>
   );
@@ -391,12 +453,30 @@ export function OperationsSection() {
             <SectionEyebrow>Betrieb</SectionEyebrow>
           </motion.div>
           <motion.h2 id="betrieb-heading" className="text-section mt-4" variants={fadeUp}>
-            Updates ohne Source auf dem <span className="text-highlight">Kundenserver</span>
+            Volt Management — Betrieb für die{' '}
+            <span className="text-highlight">Instanz-Fleet</span>
           </motion.h2>
           <motion.p className="mt-4 text-base leading-relaxed text-muted-foreground" variants={fadeUp}>
-            Installation und Updates über vorgebaute Container-Images. Kein Git-Checkout, kein lokaler
-            Build beim Kunden — IT bleibt schlank, Fachabteilung arbeitet weiter.
+            Control Plane für gehostete Volt-Instanzen: Fleet, Domains, Hosts. Harbor-Updates und
+            Self-Update, Cloudflare Tunnel und Edge, Backup &amp; DR, Überwachung mit Tickets —
+            Operator-Zugang mit 2FA. Images statt Source auf dem Kundenserver.
           </motion.p>
+          <motion.ul
+            className="mt-6 space-y-2 text-sm text-muted-foreground"
+            variants={staggerContainer}
+          >
+            {[
+              'Fleet: Instanzen anlegen, adoptieren, Domains und Hosts',
+              'Harbor-Kanäle, Wartungsfenster und Update-Jobs',
+              'Tunnel, Reverse-Proxy-Modus, Docker/Stack',
+              'Backups, Zeitpläne, Disaster-Recovery, Desired State',
+            ].map((line) => (
+              <motion.li key={line} variants={fadeUp} className="flex gap-2">
+                <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-brass" aria-hidden="true" />
+                <span>{line}</span>
+              </motion.li>
+            ))}
+          </motion.ul>
         </motion.div>
         <motion.div
           className="volt-panel-inset overflow-hidden rounded-md"

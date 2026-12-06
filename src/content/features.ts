@@ -1,5 +1,7 @@
 import {
   Bot,
+  BookOpen,
+  Building2,
   CalendarCheck,
   CalendarDays,
   CarFront,
@@ -10,9 +12,11 @@ import {
   Hammer,
   HardHat,
   Headset,
+  KeyRound,
   Landmark,
   MessageCircle,
   Monitor,
+  Newspaper,
   Package,
   PenLine,
   PhoneCall,
@@ -20,10 +24,10 @@ import {
   ReceiptText,
   Ruler,
   ScreenShare,
+  Server,
   ShieldCheck,
   Smartphone,
   Sun,
-  TabletSmartphone,
   Users,
   Workflow,
   Wrench,
@@ -40,9 +44,44 @@ export type Feature = {
   /** Kostenvorteil */
   saves: string;
   points: string[];
+  /** Marketing-Gruppe (COD-58) */
+  group: FeatureGroupId;
 };
 
-/** Kompakt formuliert — Kacheln auf-/zuklappbar. */
+export type FeatureGroupId =
+  | 'buero'
+  | 'disposition'
+  | 'baustelle'
+  | 'crm'
+  | 'material'
+  | 'service'
+  | 'erneuerbare'
+  | 'personal'
+  | 'finanzen'
+  | 'kpi'
+  | 'wissen'
+  | 'sicherheit'
+  | 'schnittstellen'
+  | 'betrieb';
+
+export const FEATURE_GROUPS: { id: FeatureGroupId; label: string }[] = [
+  { id: 'buero', label: 'Büro & Projekte' },
+  { id: 'disposition', label: 'Disposition' },
+  { id: 'baustelle', label: 'Baustelle & App' },
+  { id: 'crm', label: 'CRM & Kommunikation' },
+  { id: 'material', label: 'Material & Einkauf' },
+  { id: 'service', label: 'Service & Anlagen' },
+  { id: 'erneuerbare', label: 'Erneuerbare' },
+  { id: 'personal', label: 'Personal & Intranet' },
+  { id: 'finanzen', label: 'Finanzen & Belege' },
+  { id: 'kpi', label: 'KPI & Wallboards' },
+  { id: 'wissen', label: 'Assistent & Wiki' },
+  { id: 'sicherheit', label: 'Tresor & Sicherheit' },
+  { id: 'schnittstellen', label: 'Schnittstellen' },
+  { id: 'betrieb', label: 'Betrieb & Management' },
+];
+
+/** Kompakt — Kacheln auf-/zuklappbar. Nur echte Code-Features (COD-58). */
 export const FEATURES: Feature[] = [
   {
     icon: HardHat,
@@ -51,14 +90,16 @@ export const FEATURES: Feature[] = [
     helps: 'Büro und Baustelle sehen denselben Stand.',
     saves: 'Weniger Suchzeit, Nachträge gehen nicht unter.',
     points: ['LV & GAEB', 'Nachträge & Rechnungen', 'Messprotokolle & Fotos'],
+    group: 'buero',
   },
   {
     icon: FileText,
     title: 'Angebote & Belege',
-    does: 'Vorlagen, Pakete, PDF-Import, Punch-Out — Belege in Volt, Lexware optional.',
+    does: 'Vorlagen, Pakete, Aufmaß, Auftragsbestätigungen — Belege in Volt, Lexware optional.',
     helps: 'Vom Angebot zur Ausführung ohne Medienbruch.',
     saves: 'Schneller anbieten, weniger Doppelpflege.',
-    points: ['Vorlagen & Pakete', 'Kundenlink', 'Lexware nur bei Bedarf'],
+    points: ['Vorlagen & Pakete', 'Aufmaß & AB', 'Kundenlink'],
+    group: 'buero',
   },
   {
     icon: CalendarDays,
@@ -67,30 +108,34 @@ export const FEATURES: Feature[] = [
     helps: 'Morgens steht der Tag, ohne Telefonkette.',
     saves: 'Weniger Leerlauf und Fehlfahrten.',
     points: ['Tag & Woche', 'Kapazitäten', 'NU-Kräfte mitplanen'],
+    group: 'disposition',
   },
   {
     icon: Smartphone,
-    title: 'MonteurHub',
-    does: 'Stempeluhr, Checklisten, Fotos und Offline-Sync direkt vom Einsatz.',
-    helps: 'Rückmeldungen kommen von der Baustelle.',
+    title: 'Volt App',
+    does: 'Native App für Android und iOS — Einsätze, Stempeluhr und Abwesenheiten, angebunden an Volt ERP.',
+    helps: 'Aufmaß, Bautagebuch, Regie und Brandschott schaltbar; Offline-Sync für Stempel, Fotos und Entwürfe.',
     saves: 'Büro tippt nichts nach Feierabend nach.',
-    points: ['Stempeluhr', 'Checklisten & Fotos', 'Offline'],
+    points: ['Android & iOS', 'Stempeluhr · Fahrtenbuch · Abwesenheiten', 'QR-Pairing & Offline-Sync'],
+    group: 'baustelle',
   },
   {
     icon: Users,
     title: 'Kundencenter',
-    does: 'Kunden, Anfragen, Kommunikation und Historie an einem Ort.',
+    does: 'Kunden, Leads, Kommunikation, Reviews und Historie an einem Ort.',
     helps: 'Kontext vor dem Anruf oder der Fahrt.',
     saves: 'Weniger verlorene Leads und Doppelanfahrten.',
-    points: ['Timeline', 'Anfragen', 'Terminbuchung'],
+    points: ['Timeline', 'Leads & Anfragen', 'Reviews'],
+    group: 'crm',
   },
   {
     icon: Package,
     title: 'Lager & Einkauf',
-    does: 'Katalog, Bestand, Bestellungen — Material am Projekt und im Lager.',
+    does: 'Katalog, Bestand, Inventur, Bestellungen — Material am Projekt und im Lager.',
     helps: 'Kein Zettelchaos mehr beim Verbrauch.',
     saves: 'Weniger Fehlkäufe und Überbestand.',
-    points: ['Lagerbuch', 'Bestellungen', 'Punch-Out'],
+    points: ['Lagerbuch', 'Wareneingang', 'DATANORM / Punch-Out'],
+    group: 'material',
   },
   {
     icon: Wrench,
@@ -99,6 +144,7 @@ export const FEATURES: Feature[] = [
     helps: 'Wiederkehrende Termine rutschen nicht unter.',
     saves: 'Planbare Serviceerlöse und saubere Nachweise.',
     points: ['Wartungsverträge', 'E-Check', 'Anlagenhistorie'],
+    group: 'service',
   },
   {
     icon: Gauge,
@@ -106,31 +152,48 @@ export const FEATURES: Feature[] = [
     does: 'Ampeln, Nachkalkulation und Standup — Marge pro Projekt.',
     helps: 'Du siehst früh, welche Baustelle Geld verbrennt.',
     saves: 'Kostenüberblick statt Bauchgefühl.',
-    points: ['Projekt-Ampeln', 'Nachkalkulation', 'Wochen-Standup'],
+    points: ['Projekt-Ampeln', 'Nachkalkulation', 'Wochen- & SFK-Standup'],
+    group: 'kpi',
   },
   {
     icon: Headset,
     title: 'Kundenportal',
-    does: 'Kunden sehen Angebote, Rechnungen und Bautagebuch selbst.',
+    does: 'Kunden sehen Angebote, Rechnungen und Dokumente selbst.',
     helps: 'Weniger „Wo steht mein Auftrag?“-Anrufe.',
     saves: 'Bürozeit bleibt für echte Arbeit.',
-    points: ['Portal-Login', 'Angebotslinks', 'Termine'],
+    points: ['Portal-Login', 'Angebotslinks', 'Dokumente'],
+    group: 'crm',
   },
   {
     icon: Plug,
     title: 'Schnittstellen',
-    does: 'Lexware, Outlook, GAEB, DATEV, Lieferanten — anbinden statt ersetzen.',
+    does: 'Lexware, Outlook/M365, GAEB, DATEV, IDS, SP Data, Lieferanten — anbinden statt ersetzen.',
     helps: 'Bestehende Tools bleiben nutzbar.',
     saves: 'Keine Zwangs-Migration, weniger Doppel-Lizenzen.',
     points: ['Lexware optional', 'M365 / Outlook', 'DATEV & GAEB'],
+    group: 'schnittstellen',
   },
   {
     icon: Bot,
-    title: 'Eigene KI',
-    does: 'Lokales Ollama in eurer Instanz — Assistent ohne Cloud-Token-Rechnung.',
+    title: 'Assistent & Wiki',
+    does: 'Lokaler Assistent (Ollama) mit Tool-Calling — Wiki und Intranet als Wissensbasis.',
     helps: 'Fragen und Zusammenfassungen, Daten bleiben im Betrieb.',
-    saves: 'Keine Quotas, keine Pay-per-Prompt-Überraschung.',
-    points: ['Lokal / DSGVO', 'Tool-Calling', 'Bestätigung vor Schreiben'],
+    saves: 'Optional lokal (Ollama) — ohne Cloud-Zwang.',
+    points: ['Lokal / Ollama optional', 'Wiki-Index', 'Bestätigung vor Schreiben'],
+    group: 'wissen',
+  },
+  {
+    icon: KeyRound,
+    title: 'Tresor',
+    does: 'Firmentresor in Volt — Entsperren mit Konto-2FA und Tages-Freigabe; optional Chrome-Autofill per Pairing-Code.',
+    helps: 'Logins und Secrets im Betrieb: Ordner, Generator, Import, Backup, Mitgliederrollen.',
+    saves: 'Zwischenablage leert kopierte Werte nach 20 Sekunden — weniger Passwort-Chaos.',
+    points: [
+      'Konto-2FA & Tages-Freigabe',
+      'Chrome Autofill (Pairing, kein Cookie-Diebstahl)',
+      'Generator · Import · Backup · Rollen',
+    ],
+    group: 'sicherheit',
   },
   {
     icon: ShieldCheck,
@@ -139,6 +202,7 @@ export const FEATURES: Feature[] = [
     helps: 'Jeder sieht nur, was er braucht.',
     saves: 'Weniger IT-Aufwand und Risiko.',
     points: ['RBAC', 'Feature-Module', 'Hosting in DE'],
+    group: 'sicherheit',
   },
   {
     icon: ClipboardList,
@@ -146,31 +210,44 @@ export const FEATURES: Feature[] = [
     does: 'Mitarbeiter, Subunternehmer, Stunden und Abwesenheiten neben der Plantafel.',
     helps: 'Kapazität ohne zweite Excel-Liste.',
     saves: 'Überstunden und Leerlauf werden sichtbar.',
-    points: ['Stundenübersicht', 'Abwesenheiten', 'Mitteilungen'],
+    points: ['Stundenübersicht', 'Abwesenheiten', 'Subunternehmer'],
+    group: 'personal',
+  },
+  {
+    icon: Newspaper,
+    title: 'Intranet & Mitteilungen',
+    does: 'Betriebsmitteilungen und Intranet — Zielgruppen, Anhänge, digitale Unterschrift.',
+    helps: 'Anweisungen erreichen das Team, ohne E-Mail-Chaos.',
+    saves: 'Weniger „Hab ich nicht gesehen“.',
+    points: ['Intranet', 'Betriebsmitteilungen', 'Lesebestätigung'],
+    group: 'personal',
   },
   {
     icon: Sun,
-    title: 'PV & Wärmepumpe',
-    does: 'Netzanmeldung, PV-Simulation und WP-Checklisten — Renewables als Prozess, nicht als Aktenordner.',
-    helps: 'Von der Anmeldung bis zur Inbetriebnahme mit Checklisten direkt am Einsatz.',
-    saves: 'Weniger Rückfragen bei Netzbetreibern und lückenlose Nachweise.',
-    points: ['Netzanmeldung-Checklisten', 'PV-Simulation', 'Reonic-Sync'],
+    title: 'PV, Wärmepumpe & VNB',
+    does: 'Netzanmeldung, Netzanschluss, PV-Simulation, WP-Checklisten, Förderung — Renewables als Prozess.',
+    helps: 'Von der Anmeldung bis zur Inbetriebnahme mit Checklisten am Einsatz.',
+    saves: 'Weniger Rückfragen bei Netzbetreibern, lückenlose Nachweise.',
+    points: ['VNB-Kanban', 'PV-Simulation', 'Förderboard / Reonic'],
+    group: 'erneuerbare',
   },
   {
     icon: ReceiptText,
-    title: 'eRechnung',
-    does: 'ZUGFeRD- und XRechnung-fähig im Belegfluss — ohne Zusatztool dazwischen.',
-    helps: 'Öffentliche Auftraggeber und Großkunden fordern es — Volt kann es.',
-    saves: 'Kein separates eRechnungs-Tool, keine Medienbrüche beim Versand.',
-    points: ['ZUGFeRD & XRechnung', 'Im Belegfluss integriert', 'DATEV-Export'],
+    title: 'eRechnung & Buchhaltung',
+    does: 'ZUGFeRD/XRechnung im Belegfluss — Buchhaltung in Volt, DATEV-Exporte, Lexware optional.',
+    helps: 'Öffentliche Auftraggeber und Großkunden fordern eRechnung — Volt kann es.',
+    saves: 'Kein separates eRechnungs-Tool.',
+    points: ['ZUGFeRD & XRechnung', 'DATEV-Export', 'Mahnungen'],
+    group: 'finanzen',
   },
   {
     icon: CarFront,
     title: 'Fahrtenbuch & Fuhrpark',
-    does: 'Fahrten pro Fahrzeug und Mitarbeiter — mit DATEV-Export und optionaler Telematik.',
+    does: 'Fahrten pro Fahrzeug und Mitarbeiter — DATEV-Export und optionale Telematik.',
     helps: 'Dienstwagen sauber dokumentiert, ohne Zettel im Handschuhfach.',
     saves: 'Weniger Nacharbeit bei Steuer und Abrechnung.',
-    points: ['Fahrtenbuch pro Fahrzeug', 'DATEV-Export', 'Telematik optional'],
+    points: ['Fahrtenbuch', 'DATEV-Export', 'Telematik optional'],
+    group: 'finanzen',
   },
   {
     icon: PhoneCall,
@@ -178,7 +255,8 @@ export const FEATURES: Feature[] = [
     does: 'Anrufe mit Kundenkontext — eingehender Ruf, geöffnete Akte.',
     helps: 'Du weißt vor dem Abheben, wer anruft und was ansteht.',
     saves: 'Kürzere Gespräche, keine Suche nach der Kundenakte.',
-    points: ['Incoming-Call-Banner', 'Anruf direkt am Vorgang', 'CTI-Gateway'],
+    points: ['Incoming-Call-Banner', 'Anruf am Vorgang', 'CTI-Gateway'],
+    group: 'crm',
   },
   {
     icon: PenLine,
@@ -186,7 +264,8 @@ export const FEATURES: Feature[] = [
     does: 'Qualifizierte elektronische Signatur (QES) für Verträge und Protokolle.',
     helps: 'Wartungsverträge und Aufträge unterschreiben Kunden digital.',
     saves: 'Kein Scan-Ping-Pong, schnellere Vertragswege.',
-    points: ['QES via Skribble/Yousign', 'Signatur-Links', 'Nachweis am Projekt'],
+    points: ['QES (eSign)', 'Signatur-Links', 'Nachweis am Projekt'],
+    group: 'finanzen',
   },
   {
     icon: CalendarCheck,
@@ -195,6 +274,20 @@ export const FEATURES: Feature[] = [
     helps: 'Termine landen direkt in der Planung, nicht im Telefonstau.',
     saves: 'Weniger Telefonate für Standardtermine.',
     points: ['Öffentlicher Buchungslink', 'Slot-Verwaltung', 'Captcha-Schutz'],
+    group: 'crm',
+  },
+  {
+    icon: Server,
+    title: 'Volt Management',
+    does: 'Control Plane für gehostete Volt-Instanzen — Fleet, Domains und Hosts.',
+    helps: 'Harbor-Updates, Tunnel & Edge, Backup & DR sowie Überwachung für den Betrieb.',
+    saves: 'Weniger manuelle Host-Wartung — Operator mit 2FA und Sitzungsrichtlinien.',
+    points: [
+      'Harbor-Updates & Self-Update',
+      'Tunnel, Proxy-Modus, Docker/Stack',
+      'Backup, DR, Desired State · Tickets',
+    ],
+    group: 'betrieb',
   },
 ];
 
@@ -208,8 +301,8 @@ export const BUSINESS_BENEFITS = [
     text: 'Lohn, Material und Ergebnis pro Projekt — bevor die Baustelle ins Minus läuft.',
   },
   {
-    title: 'KI ohne Token-Falle',
-    text: 'Eigene lokale KI: planbare Kosten, keine Cloud-Quota-Rechnung.',
+    title: 'Lokale KI optional',
+    text: 'Assistent & Wiki mit optionaler lokaler KI (Ollama) — Daten bleiben im Betrieb.',
   },
   {
     title: 'Modular statt Zwang',
@@ -233,30 +326,51 @@ export const OUTCOMES = [
   },
 ] as const;
 
+/** Suite-Streifen unter Hero / Trust. */
+export const PLATFORM_SUITE = [
+  {
+    title: 'Volt ERP',
+    text: 'Büro, Disposition, Service, Erneuerbare und Finanzen.',
+  },
+  {
+    title: 'Volt App',
+    text: 'Native Feld-App für Android und iOS — Einsätze, Stempeluhr, Offline.',
+  },
+  {
+    title: 'Tresor',
+    text: 'Firmentresor mit Konto-2FA — optional Chrome-Autofill per Pairing-Code.',
+  },
+  {
+    title: 'Management',
+    text: 'Control Plane: Fleet, Harbor-Updates, Tunnel, Backup & DR.',
+  },
+] as const;
+
 /** Zuerst sichtbar im Katalog; Rest hinter „Alle Module“. */
-export const FEATURED_FEATURE_COUNT = 6;
+export const FEATURED_FEATURE_COUNT = 8;
 
 /** Kurzer Trust-Strip unter dem Hero-/Produktblock. */
 export const TRUST_POINTS = [
   'Modular zuschaltbar',
   'Hosting in Deutschland',
   'Lexware optional',
-  'Lokale KI ohne Token-Rechnung',
+  'Lokale KI optional (Ollama)',
+  'Tresor & Chrome Autofill',
 ] as const;
 
-/** Laufleiste am unteren Hero-Rand (bootlabs-Stil). */
+/** Laufleiste am unteren Hero-Rand. */
 export const HERO_TICKER = [
   'Projekte & Aufträge',
   'Plantafel',
-  'MonteurHub',
+  'Volt App',
+  'Tresor',
   'Angebote & Belege',
   'Kundencenter',
   'Lager & Einkauf',
   'KPI & Kosten',
-  'Service & E-Check',
+  'Assistent & Wiki',
+  'Volt Management',
   'Hosting in Deutschland',
-  'Lexware optional',
-  'Lokale KI',
   'Modular zuschaltbar',
 ] as const;
 
@@ -270,8 +384,8 @@ export type ExtraModule = {
 export const EXTRAS: ExtraModule[] = [
   {
     icon: Hammer,
-    title: 'Werkzeugverwaltung',
-    text: 'Werkzeuge und Prüfmittel mit Standort und Historie.',
+    title: 'Betriebsmittel',
+    text: 'Kleidung, Werkzeuge, IT, Drohnen und Fahrzeuge mit Bestand und Historie.',
   },
   {
     icon: Workflow,
@@ -299,19 +413,24 @@ export const EXTRAS: ExtraModule[] = [
     text: 'Kundenkommunikation direkt aus dem Vorgang heraus.',
   },
   {
-    icon: TabletSmartphone,
-    title: 'Native Android-App',
-    text: 'Monteur-App mit Offline-Sync, Push und QR-Kopplung.',
-  },
-  {
     icon: Monitor,
-    title: 'Wallboard',
-    text: 'Tagesplan und Status auf dem Werkstatt-Fernseher.',
+    title: 'Wallboards',
+    text: 'Tagesplan, SFK- und ELT-Display auf dem Werkstatt-Fernseher.',
   },
   {
     icon: ScreenShare,
     title: 'Fernwartung',
     text: 'AnyDesk-Anbindung für schnellen Support am Arbeitsplatz.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Drohnen & Planung-Import',
+    text: 'Surveys und PV-Planungsimporte (z. B. PV*SOL) am Renewables-Projekt.',
+  },
+  {
+    icon: Building2,
+    title: 'Subunternehmer',
+    text: 'Stammdaten, Projektzuordnung und Exporte für Nachunternehmer.',
   },
 ];
 
@@ -338,7 +457,7 @@ export const WORKFLOW: WorkflowStep[] = [
   {
     step: '03',
     title: 'Auf der Baustelle',
-    text: 'MonteurHub: Stempeluhr, Checklisten, Fotos — auch offline.',
+    text: 'Volt App: Stempeluhr, Checklisten, Aufmaß, Fotos — auch offline.',
     relief: 'Büro muss nichts nachtragen.',
   },
   {
