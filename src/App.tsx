@@ -13,6 +13,7 @@ import {
   OutcomeSection,
   ProductSection,
   SiteFooter,
+  SuiteSection,
   WorkflowSection,
 } from './components/Sections';
 
@@ -26,6 +27,7 @@ export default function App() {
         <main>
           <Hero />
           <ProductSection />
+          <SuiteSection />
           <OutcomeSection />
           <ModulesSection />
           <ExtrasSection />

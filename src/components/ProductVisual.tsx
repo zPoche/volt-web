@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Zap } from 'lucide-react';
 import { springSoft, springSnappy } from '../lib/motion';
 
-const NAV = ['Projekte', 'Plantafel', 'Angebote', 'Kundencenter', 'Monteur', 'Lager'] as const;
+const NAV = ['Projekte', 'Plantafel', 'Angebote', 'Kundencenter', 'Volt App', 'Lager'] as const;
 
 type PanelRow = { title: string; meta: string; status: string; tone: 'ok' | 'warn' | 'muted' };
 type VisualTheme = 'dark' | 'light';
@@ -64,7 +64,7 @@ const PANELS: Record<
       { title: 'Portal · Freigabe Angebot', meta: 'Müller GmbH', status: 'Erledigt', tone: 'ok' },
     ],
   },
-  Monteur: {
+  'Volt App': {
     label: 'Stempeluhr & Checklisten',
     kpis: [
       { label: 'Online', value: '7' },

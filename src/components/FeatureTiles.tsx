@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { FEATURED_FEATURE_COUNT, FEATURES } from '../content/features';
+import { FEATURED_FEATURE_COUNT, FEATURE_GROUPS, FEATURES } from '../content/features';
 import { easeOut, springSoft, springSnappy } from '../lib/motion';
 
 const tileViewport = { once: true, amount: 0.15, margin: '0px 0px -4% 0px' } as const;
@@ -16,6 +16,8 @@ export function FeatureTiles() {
   const [showAll, setShowAll] = useState(false);
   const visible = showAll ? FEATURES : FEATURES.slice(0, FEATURED_FEATURE_COUNT);
   const hiddenCount = FEATURES.length - FEATURED_FEATURE_COUNT;
+  const groupLabel = (id: (typeof FEATURES)[number]['group']) =>
+    FEATURE_GROUPS.find((g) => g.id === id)?.label ?? id;
 
   function toggle(title: string) {
     setOpen((prev) => ({ ...prev, [title]: !prev[title] }));
@@ -24,7 +26,7 @@ export function FeatureTiles() {
   return (
     <div className="mt-12">
       <ul className="grid gap-2 md:grid-cols-2">
-        {visible.map(({ icon: Icon, title, does, helps, saves, points }, index) => {
+        {visible.map(({ icon: Icon, title, does, helps, saves, points, group }, index) => {
           const isOpen = Boolean(open[title]);
           const n = String(index + 1).padStart(2, '0');
           const revealedLater = index >= FEATURED_FEATURE_COUNT;
@@ -84,6 +86,9 @@ export function FeatureTiles() {
                   </span>
                   <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">
                     {does}
+                  </span>
+                  <span className="mt-2 inline-block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-brass/90">
+                    {groupLabel(group)}
                   </span>
                 </span>
               </motion.button>

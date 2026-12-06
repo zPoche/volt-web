@@ -6,10 +6,10 @@ import { springSnappy } from '../lib/motion';
 
 const NAV = [
   { href: '#produkt', id: 'produkt', label: 'Produkt' },
-  { href: '#ergebnis', id: 'ergebnis', label: 'Ergebnis' },
+  { href: '#suite', id: 'suite', label: 'Suite' },
   { href: '#module', id: 'module', label: 'Funktionen' },
   { href: '#ablauf', id: 'ablauf', label: 'Ablauf' },
-  { href: '#demo-band', id: 'demo-band', label: 'Alltag' },
+  { href: '#betrieb', id: 'betrieb', label: 'Betrieb' },
   { href: '#kontakt', id: 'kontakt', label: 'Kontakt' },
 ] as const;
 
