@@ -30,7 +30,15 @@ Git → Zusatzaktion aktivieren, **nur** dieser Befehl (kein Node):
 bash scripts/plesk-publish-dist.sh 2>&1 | tee -a plesk-deploy.log
 ```
 
-Kopiert `dist/` nach `httpdocs` und entfernt `src/`.
+Kopiert `dist/` nach `httpdocs`, ersetzt dabei die Quell-`index.html` und entfernt
+`src/` und `node_modules/`. Neue Builds vor dem Publish in einem separaten Checkout ausführen.
+
+Für Builds mit Node `^20.19.0 || >=22.12.0` installiert `.npmrc` auch die devDependencies.
+`pnpm build` ersetzt eine veröffentlichte `index.html` durch die Quelldatei aus dem lokalen
+Git-Stand `HEAD`. Nur wenn `src/` oder `src/main.tsx` fehlt, stellt es auch fehlende Dateien
+unter `src/` aus `HEAD` wieder her. Scheitert die Wiederherstellung oder fehlen Build-Werkzeuge,
+bleibt ein gültiges `dist/` außerhalb der CI erhalten. In der CI schlägt der Build dann fehl.
+`pnpm run build:source` führt direkt `tsc -b && vite build` aus.
 
 ---
 
