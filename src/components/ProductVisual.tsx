@@ -20,9 +20,9 @@ const PANELS: Record<
       { label: 'Marge Ø', value: '18%' },
     ],
     rows: [
-      { title: 'PRJ-2026-014 · Villa Nord', meta: 'LV · Nachtrag offen', status: 'Gelb', tone: 'warn' },
-      { title: 'PRJ-2026-011 · Gewerbepark', meta: 'Rechnung · Teilzahlung', status: 'Grün', tone: 'ok' },
-      { title: 'PRJ-2026-008 · Schule Ost', meta: 'Montage läuft', status: 'Grün', tone: 'ok' },
+      { title: 'PRJ-{year}-014 · Villa Nord', meta: 'LV · Nachtrag offen', status: 'Gelb', tone: 'warn' },
+      { title: 'PRJ-{year}-011 · Gewerbepark', meta: 'Rechnung · Teilzahlung', status: 'Grün', tone: 'ok' },
+      { title: 'PRJ-{year}-008 · Schule Ost', meta: 'Montage läuft', status: 'Grün', tone: 'ok' },
     ],
   },
   Plantafel: {
@@ -124,8 +124,32 @@ export function ProductVisual({
 }: ProductVisualProps) {
   const [active, setActive] = useState<(typeof NAV)[number]>('Projekte');
   const [autoplay, setAutoplay] = useState(true);
+  const [year, setYear] = useState(() => new Date().getFullYear());
   const panel = PANELS[active];
   const isLight = theme === 'light';
+
+  useEffect(() => {
+    let timer: number;
+    const update = () => {
+      const now = new Date();
+      setYear(now.getFullYear());
+      window.clearTimeout(timer);
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      timer = window.setTimeout(update, midnight.getTime() - now.getTime() + 1000);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') update();
+    };
+
+    update();
+    window.addEventListener('focus', update);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', update);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
 
   useEffect(() => {
     if (!autoplay) return;
@@ -302,7 +326,7 @@ export function ProductVisual({
                       whileHover={{ y: -2, borderColor: hoverBorder }}
                     >
                       <div className="min-w-0 flex-1">
-                        <p className={`truncate text-xs font-semibold ${strong}`}>{row.title}</p>
+                        <p className={`truncate text-xs font-semibold ${strong}`}>{row.title.replace('{year}', String(year))}</p>
                         <p className={`mt-0.5 truncate text-[11px] ${muted}`}>{row.meta}</p>
                       </div>
                       <span
