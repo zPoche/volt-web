@@ -46,8 +46,7 @@ export function ProductSection() {
           className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
           variants={fadeUp}
         >
-          Suchen, Nachtelefonieren, Nachtragen, Gegensteuern — Volt schließt die Lücken zwischen Büro und
-          Baustelle.
+          Ein fehlender Servicebericht, eine offene Freigabe, mehr Material als geplant — mit Volt seht ihr, wo ihr nachhaken müsst.
         </motion.p>
         <motion.ul
           className="relative mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
@@ -123,8 +122,7 @@ export function OutcomeSection() {
               Was sich im Betrieb <span className="text-highlight">ändert</span>
             </motion.h2>
             <motion.p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground" variants={fadeUp}>
-              Nicht mehr Module um der Module willen — sondern ein klarer Arbeitsfluss von der Anfrage
-              bis zur Abrechnung.
+              Wie spielen Büro und Baustelle zusammen? Ein Tag zwischen Plantafel, Serviceeinsatz und Abrechnung.
             </motion.p>
             <motion.ul className="mt-10 space-y-0" variants={staggerContainer}>
               {OUTCOMES.map((item, index) => (
@@ -161,12 +159,12 @@ export function OutcomeSection() {
                 className="absolute bottom-3 left-[2.15rem] top-3 w-px bg-border"
               />
               {[
-                { when: '07:45', what: 'Plantafel steht — Team und NU sind disponiert.', accent: false },
-                { when: '10:20', what: 'Volt App meldet Stempel, Fotos und Checkliste.', accent: false },
-                { when: '15:40', what: 'Nachtrag landet in der Akte — Büro sieht denselben Stand.', accent: false },
+                { when: '07:45', what: 'Plantafel steht — Team und Nachunternehmer sind eingeteilt.', accent: false },
+                { when: '10:20', what: 'Das Team erfasst Stunden und Rapport in der Volt App.', accent: false },
+                { when: '15:40', what: 'Das Büro prüft die Materialrechnung und gibt sie frei.', accent: false },
                 {
                   when: '17:10',
-                  what: 'Ampel zeigt: Material frisst Marge — rechtzeitig gegengesteuert.',
+                  what: 'Die Nachkalkulation zeigt höhere Materialkosten als geplant.',
                   accent: true,
                 },
               ].map((row, index) => (
@@ -226,7 +224,7 @@ export function SuiteSection() {
             Vier Produkte. <span className="text-highlight">Ein Volt.</span>
           </motion.h2>
           <motion.p className="mt-4 text-base text-muted-foreground" variants={fadeUp}>
-            ERP, App, Tresor und Management — dieselbe Marke, dieselbe Instanz-Welt, ohne Insel-Tools.
+            Euer Team arbeitet mit ERP, App und Tresor. Das Betriebsteam betreut gehostete Instanzen mit Volt Management.
           </motion.p>
         </motion.div>
         <motion.ul
@@ -281,7 +279,7 @@ export function ModulesSection() {
             Funktionen, die den <span className="text-highlight">Alltag</span> tragen
           </motion.h2>
           <motion.p className="mt-4 text-base text-muted-foreground" variants={fadeUp}>
-            Kachel öffnen — Nutzen und Kostenvorteil erscheinen mit.
+            Öffnet eine Kachel und seht, wie ihr die Funktion im Betrieb einsetzt.
           </motion.p>
         </motion.div>
         <FeatureTiles />
@@ -317,8 +315,7 @@ export function ExtrasSection() {
             </span>
           </motion.h2>
           <motion.p className="text-sm text-muted-foreground" variants={fadeUp}>
-            Weitere Module aus dem Volt-Baukasten — gleiche Oberfläche, gleiche Daten, kein
-            Insel-Tool.
+            Von der Elektroplanung bis zur Fernwartung — ergänzt Volt passend zu euren Aufträgen.
           </motion.p>
         </motion.div>
 
@@ -376,7 +373,7 @@ export function WorkflowSection() {
             So erleichtert Volt die <span className="text-highlight">Arbeit</span>
           </motion.h2>
           <motion.p className="mt-4 text-base text-muted-foreground" variants={fadeUp}>
-            Ein typischer Auftrag von der Anfrage bis zur Abrechnung.
+            Ein Serviceauftrag vom ersten Anruf bis zur Rechnung.
           </motion.p>
         </motion.div>
 
@@ -453,23 +450,22 @@ export function OperationsSection() {
             <SectionEyebrow>Betrieb</SectionEyebrow>
           </motion.div>
           <motion.h2 id="betrieb-heading" className="text-section mt-4" variants={fadeUp}>
-            Volt Management — Betrieb für die{' '}
-            <span className="text-highlight">Instanz-Fleet</span>
+            Volt Management für{' '}
+            <span className="text-highlight">gehostete Instanzen</span>
           </motion.h2>
           <motion.p className="mt-4 text-base leading-relaxed text-muted-foreground" variants={fadeUp}>
-            Control Plane für gehostete Volt-Instanzen: Fleet, Domains, Hosts. Harbor-Updates und
-            Self-Update, Cloudflare Tunnel und Edge, Backup &amp; DR, Überwachung mit Tickets —
-            Operator-Zugang mit 2FA. Images statt Source auf dem Kundenserver.
+            Das Betriebsteam sieht, welche Version bei euch läuft, plant Updates im Wartungsfenster
+            und prüft bei Rückfragen die Protokolle der betroffenen Instanz.
           </motion.p>
           <motion.ul
             className="mt-6 space-y-2 text-sm text-muted-foreground"
             variants={staggerContainer}
           >
             {[
-              'Fleet: Instanzen anlegen, adoptieren, Domains und Hosts',
-              'Harbor-Kanäle, Wartungsfenster und Update-Jobs',
-              'Tunnel, Reverse-Proxy-Modus, Docker/Stack',
-              'Backups, Zeitpläne, Disaster-Recovery, Desired State',
+              'Neue Instanzen einrichten und bestehende übernehmen',
+              'Domains, Tunnel und Reverse-Proxy verwalten',
+              'Backups planen und Daten wiederherstellen',
+              'Ressourcen überwachen und Supporttickets bearbeiten',
             ].map((line) => (
               <motion.li key={line} variants={fadeUp} className="flex gap-2">
                 <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-brass" aria-hidden="true" />
@@ -497,7 +493,7 @@ export function OperationsSection() {
               delay={0.35}
               content={
                 <>
-                  <span className="text-primary">docker compose</span> pull && up -d
+                  <span className="text-primary">./bin/volt</span> update
                 </>
               }
             />
@@ -573,7 +569,7 @@ export function LightCtaSection() {
               className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base"
               variants={fadeUp}
             >
-              Dunkle, ruhige Oberfläche für den Alltag — dicht, lesbar, ohne blendendes Weiß.
+              Wechselt in der Demo zwischen Projekten, Serviceaufträgen und Belegfreigaben. Alle Einträge sind Beispiele.
             </motion.p>
           </motion.div>
           <motion.a
@@ -602,7 +598,7 @@ export function LightCtaSection() {
               Terminal · Live
             </span>
             <span className="ml-2 truncate font-mono text-[11px] text-muted-foreground">
-              app.volt-erp.de · KPI &amp; Controlling
+              app.volt-erp.de
             </span>
             <span className="ml-auto inline-flex items-center gap-1.5 border border-primary/35 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">
               Live
@@ -657,8 +653,7 @@ export function ContactSection() {
           Demo oder <span className="text-highlight">Einführung</span>
         </motion.h2>
         <motion.p className="mt-4 max-w-xl text-base text-muted-foreground" variants={fadeUp}>
-          Schreib uns kurz, worum es geht — wir melden uns mit Terminvorschlag und gehen die Funktionen
-          an euren Prozessen durch.
+          Was kostet euch im Alltag Zeit? Schreibt uns, ob ihr etwa Wartungstouren planen, Belege freigeben oder Lexware anbinden wollt. Wir melden uns mit einem Terminvorschlag.
         </motion.p>
         <motion.ul className="mt-8 space-y-3 text-sm text-muted-foreground" variants={staggerContainer}>
           {[
