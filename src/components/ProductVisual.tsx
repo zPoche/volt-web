@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Zap } from 'lucide-react';
 import { springSoft, springSnappy } from '../lib/motion';
 
-const NAV = ['Projekte', 'Plantafel', 'Angebote', 'Kundencenter', 'Volt App', 'Lager'] as const;
+const NAV = ['Projekte', 'Plantafel', 'Service', 'Wartung', 'Belege', 'Angebote', 'Kundencenter', 'Volt App', 'Lager'] as const;
 
 type PanelRow = { title: string; meta: string; status: string; tone: 'ok' | 'warn' | 'muted' };
 type VisualTheme = 'dark' | 'light';
@@ -16,7 +16,7 @@ const PANELS: Record<
     label: 'PRJ · LV · Rechnungen',
     kpis: [
       { label: 'Aktiv', value: '12' },
-      { label: 'Ampel rot', value: '2' },
+      { label: 'Rot', value: '2' },
       { label: 'Marge Ø', value: '18%' },
     ],
     rows: [
@@ -29,7 +29,7 @@ const PANELS: Record<
     label: 'Einsätze diese Woche',
     kpis: [
       { label: 'Einsätze', value: '28' },
-      { label: 'Auslastung', value: '86%' },
+      { label: 'Belegt', value: '86%' },
       { label: 'NU', value: '4' },
     ],
     rows: [
@@ -38,12 +38,51 @@ const PANELS: Record<
       { title: 'Mi · Vorarbeiter · Schule', meta: 'Material checken', status: 'Hinweis', tone: 'warn' },
     ],
   },
+  Service: {
+    label: 'Serviceaufträge',
+    kpis: [
+      { label: 'Offen', value: '8' },
+      { label: 'Laufend', value: '4' },
+      { label: 'Fertig', value: '6' },
+    ],
+    rows: [
+      { title: 'Wallbox · Villa Nord', meta: 'Folgetermin nötig', status: 'Offen', tone: 'warn' },
+      { title: 'E-Check · Büro West', meta: 'Team B vor Ort', status: 'In Arbeit', tone: 'muted' },
+      { title: 'Licht · Schule Ost', meta: 'Bericht liegt vor', status: 'Fertig', tone: 'ok' },
+    ],
+  },
+  Wartung: {
+    label: 'Anlagen & Touren',
+    kpis: [
+      { label: 'Anlagen', value: '48' },
+      { label: 'Fällig', value: '6' },
+      { label: 'Touren', value: '2' },
+    ],
+    rows: [
+      { title: 'Alarmanlage · Büro West', meta: 'Wartung im Juni', status: 'Fällig', tone: 'warn' },
+      { title: 'PV · Villa Nord', meta: 'Tour Nord · Dienstag', status: 'Geplant', tone: 'ok' },
+      { title: 'Schule Ost', meta: 'Vertrag verlängern', status: 'Offen', tone: 'muted' },
+    ],
+  },
+  Belege: {
+    label: 'Genehmigungen',
+    kpis: [
+      { label: 'Offen', value: '5' },
+      { label: 'Heute', value: '3' },
+      { label: 'Summe', value: '840 €' },
+    ],
+    rows: [
+      { title: 'Kabel · Villa Nord', meta: '320 € · Elektro Süd', status: 'Offen', tone: 'warn' },
+      { title: 'Leuchten · Schule Ost', meta: '460 € · Lichtwerk', status: 'Genehmigt', tone: 'ok' },
+      { title: 'Klemmen · Büro West', meta: '60 € · Elektro Süd', status: 'Offen', tone: 'muted' },
+    ],
+  },
   Angebote: {
-    label: 'Offene Angebote',
+    label: 'Angebotsbuch',
     kpis: [
       { label: 'Offen', value: '9' },
-      { label: 'Wert', value: '184k' },
-      { label: 'Folge', value: '3' },
+      { label: 'Wert', value: '184 T€' },
+      { label: 'Neu', value: '3' },
     ],
     rows: [
       { title: 'ANG-482 · Smart Home Paket', meta: 'Kunde Müller', status: 'Versendet', tone: 'muted' },
@@ -52,7 +91,7 @@ const PANELS: Record<
     ],
   },
   Kundencenter: {
-    label: 'Anfragen & Kommunikation',
+    label: 'Anfragen & Anrufe',
     kpis: [
       { label: 'Neu', value: '5' },
       { label: 'Offen', value: '14' },
@@ -65,7 +104,7 @@ const PANELS: Record<
     ],
   },
   'Volt App': {
-    label: 'Stempeluhr & Checklisten',
+    label: 'Zeiten & Rapporte',
     kpis: [
       { label: 'Online', value: '7' },
       { label: 'Offline', value: '2' },
@@ -74,15 +113,15 @@ const PANELS: Record<
     rows: [
       { title: 'Stempel · Villa Nord', meta: 'seit 07:52', status: 'Aktiv', tone: 'ok' },
       { title: 'Checkliste · Endprüfung', meta: '3/8 erledigt', status: 'Läuft', tone: 'warn' },
-      { title: 'Sync · Schule Ost', meta: '12 Fotos queued', status: 'Offline', tone: 'muted' },
+      { title: 'Sync · Schule Ost', meta: 'Rapport ausstehend', status: 'Offline', tone: 'muted' },
     ],
   },
   Lager: {
     label: 'Katalog & Bestellungen',
     kpis: [
       { label: 'Offen', value: '6' },
-      { label: 'Kritisch', value: '3' },
-      { label: 'Punch-Out', value: '2' },
+      { label: 'Knapp', value: '3' },
+      { label: 'Zulauf', value: '2' },
     ],
     rows: [
       { title: 'Bestellung · Kabel 5x2,5', meta: 'Lieferant A', status: 'Unterwegs', tone: 'muted' },
@@ -214,6 +253,7 @@ export function ProductVisual({
                 <button
                   key={label}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     setAutoplay(false);
                     setActive(label);
@@ -234,11 +274,12 @@ export function ProductVisual({
                 <motion.button
                   key={label}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     setAutoplay(false);
                     setActive(label);
                   }}
-                  className={`relative mb-1 flex w-full rounded-lg px-3 py-2 text-left text-xs font-medium ${
+                  className={`relative mb-1 flex min-h-9 w-full items-center rounded-lg px-3 py-2 text-left text-xs font-medium ${
                     isActive ? brand : muted
                   }`}
                   whileHover={{ x: 2 }}
@@ -287,7 +328,7 @@ export function ProductVisual({
                       transition={{ delay: 0.04 * i }}
                     >
                       <p
-                        className={`text-[10px] uppercase tracking-[0.12em] ${muted}`}
+                        className={`text-[10px] uppercase tracking-[0.12em] max-[380px]:tracking-normal ${muted}`}
                       >
                         {kpi.label}
                       </p>
@@ -299,7 +340,7 @@ export function ProductVisual({
                 </div>
 
                 <div className={`flex h-10 items-center gap-2 rounded-xl px-3 ${surface}`}>
-                  <div className={`h-6 flex-1 rounded-md text-[11px] leading-6 ${filterBg}`}>
+                  <div className={`h-6 flex-1 rounded-md max-[380px]:text-[10px] text-[11px] leading-6 ${filterBg}`}>
                     Filter · Status · Zeitraum
                   </div>
                   <motion.div
@@ -326,7 +367,7 @@ export function ProductVisual({
                       whileHover={{ y: -2, borderColor: hoverBorder }}
                     >
                       <div className="min-w-0 flex-1">
-                        <p className={`truncate text-xs font-semibold ${strong}`}>{row.title.replace('{year}', String(year))}</p>
+                        <p className={`truncate max-[380px]:min-h-8 max-[380px]:whitespace-normal text-xs font-semibold ${strong}`}>{row.title.replace('{year}', String(year))}</p>
                         <p className={`mt-0.5 truncate text-[11px] ${muted}`}>{row.meta}</p>
                       </div>
                       <span
